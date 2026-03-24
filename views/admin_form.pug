@@ -1,0 +1,15 @@
+extends layout
+
+block content
+  h2 Become Admin
+
+  if errors
+    ul.errors
+      each err in errors
+        li= err.msg
+
+  form(method="POST")
+    label(for="passcode") Admin Passcode
+    input#passcode(type="password", name="passcode", required)
+
+    button(type="submit") Confirm

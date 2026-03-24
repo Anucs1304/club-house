@@ -1,0 +1,27 @@
+extends layout
+
+block content
+  h2 Sign Up
+
+  if errors
+    ul.errors
+      each err in errors
+        li= err.msg
+
+  form(method="POST")
+    label(for="first_name") First Name
+    input#first_name(type="text", name="first_name", required, value=user ? user.first_name : '')
+
+    label(for="last_name") Last Name
+    input#last_name(type="text", name="last_name", required, value=user ? user.last_name : '')
+
+    label(for="username") Email
+    input#username(type="email", name="username", required, value=user ? user.username : '')
+
+    label(for="password") Password
+    input#password(type="password", name="password", required)
+
+    label(for="confirmPassword") Confirm Password
+    input#confirmPassword(type="password", name="confirmPassword", required)
+
+    button(type="submit") Sign Up

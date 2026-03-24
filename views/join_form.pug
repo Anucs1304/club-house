@@ -1,0 +1,15 @@
+extends layout
+
+block content
+  h2 Join the Club
+
+  if errors
+    ul.errors
+      each err in errors
+        li= err.msg
+
+  form(method="POST")
+    label(for="passcode") Secret Club Passcode
+    input#passcode(type="password", name="passcode", required)
+
+    button(type="submit") Join

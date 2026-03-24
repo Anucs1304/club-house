@@ -1,0 +1,20 @@
+extends layout
+
+block content
+  h2 Messages
+
+  if !messages.length
+    p No messages yet.
+  else
+    each msg in messages
+      .message-card
+        h3= msg.title
+        if currentUser && (currentUser.is_member || currentUser.is_admin)
+          p.meta Posted by #{msg.first_name} #{msg.last_name} on #{msg.created_at.toDateString()}
+        else
+          p.meta Posted by Anonymous
+        p.text= msg.text
+
+        if currentUser && currentUser.is_admin
+          form(method="POST", action=`/messages/${msg.id}/delete`)
+            button.button-danger(type="submit") Delete

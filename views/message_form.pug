@@ -1,0 +1,18 @@
+extends layout
+
+block content
+  h2= title
+
+  if errors
+    ul.errors
+      each err in errors
+        li= err.msg
+
+  form(method="POST")
+    label(for="title") Title
+    input#title(type="text", name="title", required, value=message ? message.title : '')
+
+    label(for="text") Message
+    textarea#text(name="text", required)= message ? message.text : ''
+
+    button(type="submit") Submit

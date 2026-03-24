@@ -1,0 +1,25 @@
+doctype html
+html
+  head
+    title= title
+    link(rel="stylesheet", href="/stylesheets/style.css")
+  body
+    header
+      h1 Clubhouse
+      nav
+        a(href="/") Home
+        if !currentUser
+          a(href="/auth/signup") Sign Up
+          a(href="/auth/login") Log In
+        else
+          a(href="/messages/new") New Message
+          if !currentUser.is_member
+            a(href="/auth/join") Join Club
+          if !currentUser.is_admin
+            a(href="/auth/admin") Become Admin
+          a(href="/auth/logout") Log Out
+      if currentUser
+        p.user-info Logged in as #{currentUser.first_name} #{currentUser.last_name} 
+          |  (Member: #{currentUser.is_member ? 'Yes' : 'No'}, Admin: #{currentUser.is_admin ? 'Yes' : 'No'})
+    main
+      block content
